@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>芸能人クイズ</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:sans-serif;
+  background:linear-gradient(135deg,#3b0764,#be185d);
+  color:#fff;
+  min-height:100vh;
+}
+
+header{text-align:center;padding:30px 15px}
+header h1{font-size:42px;color:#facc15;margin-bottom:10px}
+header p{font-weight:bold;color:#ffe4e6}
+
+.container{max-width:900px;margin:auto;padding:15px}
+
+.ad-area{
+  background:#fff;
+  padding:15px;
+  border-radius:18px;
+  margin-bottom:20px;
+}
+
+.quiz-box{
+  background:#4c0519;
+  border-radius:24px;
+  padding:25px;
+  box-shadow:0 10px 25px rgba(0,0,0,.35);
+}
+
+.top{
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-bottom:20px;
+}
+
+.badge,.score{
+  padding:10px 18px;
+  border-radius:999px;
+  font-weight:bold;
+}
+
+.badge{background:#facc15;color:#422006}
+.score{background:#22c55e;color:#052e16}
+
+.progress{
+  width:100%;
+  height:12px;
+  background:#7f1d1d;
+  border-radius:999px;
+  overflow:hidden;
+  margin-bottom:25px;
+}
+
+.progress-bar{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,#facc15,#fb7185);
+  transition:.3s;
+}
+
+#question{
+  font-size:28px;
+  font-weight:bold;
+  line-height:1.6;
+  margin-bottom:25px;
+}
+
+.choices{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+
+.choice-btn{
+  border:none;
+  background:#831843;
+  color:#fff;
+  border:2px solid #f9a8d4;
+  padding:18px;
+  border-radius:18px;
+  cursor:pointer;
+  font-size:17px;
+  font-weight:bold;
+  transition:.2s;
+}
+
+.choice-btn:hover{
+  background:#9d174d;
+  transform:translateY(-2px);
+}
+
+.correct{
+  background:#22c55e!important;
+  border-color:#22c55e!important;
+  color:#052e16!important;
+}
+
+.wrong{
+  background:#ef4444!important;
+  border-color:#ef4444!important;
+}
+
+#result{
+  margin-top:22px;
+  font-size:22px;
+  font-weight:bold;
+  min-height:40px;
+}
+
+.final{
+  text-align:center;
+  padding:40px 10px;
+}
+
+.final h2{
+  font-size:40px;
+  margin-bottom:20px;
+  color:#facc15;
+}
+
+.final p{
+  font-size:24px;
+  margin-bottom:20px;
+}
+
+.restart-btn{
+  border:none;
+  background:#facc15;
+  color:#422006;
+  padding:15px 30px;
+  border-radius:999px;
+  font-size:18px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+@media(max-width:700px){
+  .choices{grid-template-columns:1fr}
+  #question{font-size:22px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🌟 芸能人クイズ 🌟</h1>
+  <p>150問の中からランダム50問出題！回答後は自動で次へ進みます</p>
+</header>
+
+<div class="container">
+
+<div class="ad-area">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8398161859137802"
+     crossorigin="anonymous"></script>
+<!-- チェス -->
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-8398161859137802"
+     data-ad-slot="5599163841"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+</div>
+
+<div class="quiz-box" id="quizBox">
+  <div class="top">
+    <div class="badge" id="count">1 / 50</div>
+    <div class="score" id="score">正解数 0</div>
+  </div>
+
+  <div class="progress">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <div id="question"></div>
+  <div class="choices" id="choices"></div>
+  <div id="result"></div>
+</div>
+
+</div>
+
+<script>
+const quizData = [
+{q:"『世界に一つだけの花』で有名なグループは？",choices:["SMAP","嵐","TOKIO","V6"],a:"SMAP"},
+{q:"『Love so sweet』で有名なグループは？",choices:["嵐","SMAP","KinKi Kids","KAT-TUN"],a:"嵐"},
+{q:"『硝子の少年』でデビューしたデュオは？",choices:["KinKi Kids","タッキー&翼","修二と彰","テゴマス"],a:"KinKi Kids"},
+{q:"『宙船』で有名なグループは？",choices:["TOKIO","嵐","V6","SMAP"],a:"TOKIO"},
+{q:"『Real Face』で有名なグループは？",choices:["KAT-TUN","嵐","NEWS","関ジャニ∞"],a:"KAT-TUN"},
+{q:"『青春アミーゴ』で有名なユニットは？",choices:["修二と彰","KinKi Kids","テゴマス","タッキー&翼"],a:"修二と彰"},
+{q:"『初心LOVE』で知られるグループは？",choices:["なにわ男子","嵐","SMAP","TOKIO"],a:"なにわ男子"},
+{q:"『D.D.』でデビューしたグループは？",choices:["Snow Man","嵐","V6","NEWS"],a:"Snow Man"},
+{q:"『Imitation Rain』でデビューしたグループは？",choices:["SixTONES","Snow Man","KAT-TUN","TOKIO"],a:"SixTONES"},
+{q:"『シンデレラガール』で知られるグループは？",choices:["King & Prince","嵐","NEWS","V6"],a:"King & Prince"},
+
+{q:"『ヘビーローテーション』で有名な女性アイドルグループは？",choices:["AKB48","乃木坂46","Perfume","モーニング娘。"],a:"AKB48"},
+{q:"『恋するフォーチュンクッキー』で有名なグループは？",choices:["AKB48","ももいろクローバーZ","乃木坂46","欅坂46"],a:"AKB48"},
+{q:"『インフルエンサー』で知られるグループは？",choices:["乃木坂46","AKB48","Perfume","SPEED"],a:"乃木坂46"},
+{q:"『サイレントマジョリティー』で有名なグループは？",choices:["欅坂46","乃木坂46","AKB48","モーニング娘。"],a:"欅坂46"},
+{q:"『行くぜっ！怪盗少女』で有名なグループは？",choices:["ももいろクローバーZ","AKB48","乃木坂46","Perfume"],a:"ももいろクローバーZ"},
+{q:"『LOVEマシーン』で有名なグループは？",choices:["モーニング娘。","AKB48","SPEED","Perfume"],a:"モーニング娘。"},
+{q:"『White Love』で有名なグループは？",choices:["SPEED","Perfume","AKB48","乃木坂46"],a:"SPEED"},
+{q:"『ポリリズム』で有名なグループは？",choices:["Perfume","SPEED","AKB48","モーニング娘。"],a:"Perfume"},
+{q:"『チョコレイト・ディスコ』で有名なグループは？",choices:["Perfume","乃木坂46","AKB48","SPEED"],a:"Perfume"},
+{q:"『アジアの純真』で知られる女性デュオは？",choices:["PUFFY","Kiroro","Every Little Thing","MAX"],a:"PUFFY"},
+
+{q:"『Lemon』で有名な歌手は？",choices:["米津玄師","星野源","菅田将暉","平井堅"],a:"米津玄師"},
+{q:"『恋』で有名な歌手・俳優は？",choices:["星野源","米津玄師","福山雅治","小田和正"],a:"星野源"},
+{q:"『桜坂』で有名な歌手は？",choices:["福山雅治","桑田佳祐","平井堅","槇原敬之"],a:"福山雅治"},
+{q:"『瞳をとじて』で有名な歌手は？",choices:["平井堅","福山雅治","米津玄師","星野源"],a:"平井堅"},
+{q:"『世界に一つだけの花』を作詞作曲した人物は？",choices:["槇原敬之","小室哲哉","桑田佳祐","つんく♂"],a:"槇原敬之"},
+{q:"『TSUNAMI』で有名なバンドは？",choices:["サザンオールスターズ","B'z","Mr.Children","GLAY"],a:"サザンオールスターズ"},
+{q:"『ultra soul』で有名なユニットは？",choices:["B'z","Mr.Children","GLAY","L'Arc〜en〜Ciel"],a:"B'z"},
+{q:"『Tomorrow never knows』で有名なバンドは？",choices:["Mr.Children","B'z","GLAY","スピッツ"],a:"Mr.Children"},
+{q:"『ロビンソン』で有名なバンドは？",choices:["スピッツ","Mr.Children","B'z","GLAY"],a:"スピッツ"},
+{q:"『HOWEVER』で有名なバンドは？",choices:["GLAY","B'z","スピッツ","Mr.Children"],a:"GLAY"},
+
+{q:"『HONEY』で有名なバンドは？",choices:["L'Arc〜en〜Ciel","GLAY","B'z","スピッツ"],a:"L'Arc〜en〜Ciel"},
+{q:"『女々しくて』で有名なバンドは？",choices:["ゴールデンボンバー","氣志團","GLAY","BUMP OF CHICKEN"],a:"ゴールデンボンバー"},
+{q:"『天体観測』で有名なバンドは？",choices:["BUMP OF CHICKEN","RADWIMPS","ONE OK ROCK","SEKAI NO OWARI"],a:"BUMP OF CHICKEN"},
+{q:"『前前前世』で有名なバンドは？",choices:["RADWIMPS","BUMP OF CHICKEN","スピッツ","GLAY"],a:"RADWIMPS"},
+{q:"『RPG』で有名なバンドは？",choices:["SEKAI NO OWARI","RADWIMPS","GLAY","B'z"],a:"SEKAI NO OWARI"},
+{q:"『完全感覚Dreamer』で有名なバンドは？",choices:["ONE OK ROCK","RADWIMPS","B'z","スピッツ"],a:"ONE OK ROCK"},
+{q:"『Pretender』で有名なバンドは？",choices:["Official髭男dism","King Gnu","back number","Mrs. GREEN APPLE"],a:"Official髭男dism"},
+{q:"『白日』で有名なバンドは？",choices:["King Gnu","Official髭男dism","back number","スピッツ"],a:"King Gnu"},
+{q:"『水平線』で有名なバンドは？",choices:["back number","King Gnu","B'z","GLAY"],a:"back number"},
+{q:"『青と夏』で有名なバンドは？",choices:["Mrs. GREEN APPLE","back number","GLAY","スピッツ"],a:"Mrs. GREEN APPLE"},
+
+{q:"『First Love』で有名な歌手は？",choices:["宇多田ヒカル","浜崎あゆみ","安室奈美恵","椎名林檎"],a:"宇多田ヒカル"},
+{q:"『CAN YOU CELEBRATE?』で有名な歌手は？",choices:["安室奈美恵","宇多田ヒカル","浜崎あゆみ","倖田來未"],a:"安室奈美恵"},
+{q:"『M』で有名な歌手は？",choices:["浜崎あゆみ","安室奈美恵","宇多田ヒカル","中島美嘉"],a:"浜崎あゆみ"},
+{q:"『雪の華』で有名な歌手は？",choices:["中島美嘉","椎名林檎","浜崎あゆみ","aiko"],a:"中島美嘉"},
+{q:"『カブトムシ』で有名な歌手は？",choices:["aiko","椎名林檎","宇多田ヒカル","MISIA"],a:"aiko"},
+{q:"『丸ノ内サディスティック』で有名な歌手は？",choices:["椎名林檎","aiko","MISIA","浜崎あゆみ"],a:"椎名林檎"},
+{q:"『Everything』で有名な歌手は？",choices:["MISIA","中島美嘉","aiko","椎名林檎"],a:"MISIA"},
+{q:"『三日月』で有名な歌手は？",choices:["絢香","MISIA","aiko","倖田來未"],a:"絢香"},
+{q:"『Story』で有名な歌手は？",choices:["AI","絢香","MISIA","宇多田ヒカル"],a:"AI"},
+{q:"『CHE.R.RY』で有名な歌手は？",choices:["YUI","aiko","絢香","AI"],a:"YUI"},
+
+{q:"『HERO』で主演した俳優は？",choices:["木村拓哉","福山雅治","堺雅人","阿部寛"],a:"木村拓哉"},
+{q:"『半沢直樹』で主演した俳優は？",choices:["堺雅人","木村拓哉","阿部寛","小栗旬"],a:"堺雅人"},
+{q:"『TRICK』で主演した俳優の一人は？",choices:["仲間由紀恵","新垣結衣","石原さとみ","綾瀬はるか"],a:"仲間由紀恵"},
+{q:"『ドラゴン桜』で教師役を演じた俳優は？",choices:["阿部寛","堺雅人","木村拓哉","福山雅治"],a:"阿部寛"},
+{q:"『ガリレオ』で主演した俳優は？",choices:["福山雅治","堺雅人","小栗旬","阿部寛"],a:"福山雅治"},
+{q:"『花より男子』で花沢類を演じた俳優は？",choices:["小栗旬","木村拓哉","堺雅人","阿部寛"],a:"小栗旬"},
+{q:"『逃げるは恥だが役に立つ』で主演した女優は？",choices:["新垣結衣","石原さとみ","綾瀬はるか","長澤まさみ"],a:"新垣結衣"},
+{q:"『アンナチュラル』で主演した女優は？",choices:["石原さとみ","新垣結衣","綾瀬はるか","戸田恵梨香"],a:"石原さとみ"},
+{q:"『JIN-仁-』で出演した女優として有名なのは？",choices:["綾瀬はるか","新垣結衣","石原さとみ","広瀬すず"],a:"綾瀬はるか"},
+{q:"『コンフィデンスマンJP』で主演した女優は？",choices:["長澤まさみ","新垣結衣","石原さとみ","綾瀬はるか"],a:"長澤まさみ"},
+
+{q:"『SPEC』で主演した女優は？",choices:["戸田恵梨香","長澤まさみ","広瀬すず","有村架純"],a:"戸田恵梨香"},
+{q:"『ちはやふる』で主演した女優は？",choices:["広瀬すず","戸田恵梨香","有村架純","橋本環奈"],a:"広瀬すず"},
+{q:"『ビリギャル』で主演した女優は？",choices:["有村架純","広瀬すず","橋本環奈","戸田恵梨香"],a:"有村架純"},
+{q:"『銀魂』実写版で神楽を演じた女優は？",choices:["橋本環奈","広瀬すず","有村架純","長澤まさみ"],a:"橋本環奈"},
+{q:"『るろうに剣心』実写版で主演した俳優は？",choices:["佐藤健","小栗旬","菅田将暉","山﨑賢人"],a:"佐藤健"},
+{q:"『3年A組』で主演した俳優は？",choices:["菅田将暉","佐藤健","山﨑賢人","小栗旬"],a:"菅田将暉"},
+{q:"『キングダム』実写版で主演した俳優は？",choices:["山﨑賢人","佐藤健","菅田将暉","小栗旬"],a:"山﨑賢人"},
+{q:"『今日から俺は!!』で主演した俳優は？",choices:["賀来賢人","山﨑賢人","菅田将暉","佐藤健"],a:"賀来賢人"},
+{q:"『孤独のグルメ』で主演した俳優は？",choices:["松重豊","阿部寛","堺雅人","遠藤憲一"],a:"松重豊"},
+{q:"『ドクターX』で主演した女優は？",choices:["米倉涼子","天海祐希","篠原涼子","仲間由紀恵"],a:"米倉涼子"},
+
+{q:"お笑いコンビ『ダウンタウン』のメンバーは？",choices:["松本人志・浜田雅功","内村光良・南原清隆","太田光・田中裕二","設楽統・日村勇紀"],a:"松本人志・浜田雅功"},
+{q:"お笑いコンビ『ウッチャンナンチャン』のメンバーは？",choices:["内村光良・南原清隆","松本人志・浜田雅功","太田光・田中裕二","矢部浩之・岡村隆史"],a:"内村光良・南原清隆"},
+{q:"お笑いコンビ『爆笑問題』のメンバーは？",choices:["太田光・田中裕二","松本人志・浜田雅功","設楽統・日村勇紀","若林正恭・春日俊彰"],a:"太田光・田中裕二"},
+{q:"お笑いコンビ『ナインティナイン』のメンバーは？",choices:["岡村隆史・矢部浩之","太田光・田中裕二","設楽統・日村勇紀","若林正恭・春日俊彰"],a:"岡村隆史・矢部浩之"},
+{q:"お笑いコンビ『バナナマン』のメンバーは？",choices:["設楽統・日村勇紀","太田光・田中裕二","岡村隆史・矢部浩之","内村光良・南原清隆"],a:"設楽統・日村勇紀"},
+{q:"お笑いコンビ『オードリー』のメンバーは？",choices:["若林正恭・春日俊彰","設楽統・日村勇紀","岡村隆史・矢部浩之","太田光・田中裕二"],a:"若林正恭・春日俊彰"},
+{q:"お笑いコンビ『サンドウィッチマン』のメンバーは？",choices:["伊達みきお・富澤たけし","設楽統・日村勇紀","若林正恭・春日俊彰","太田光・田中裕二"],a:"伊達みきお・富澤たけし"},
+{q:"お笑いコンビ『千鳥』のメンバーは？",choices:["大悟・ノブ","粗品・せいや","川島明・田村裕","山内健司・濱家隆一"],a:"大悟・ノブ"},
+{q:"お笑いコンビ『霜降り明星』のメンバーは？",choices:["粗品・せいや","大悟・ノブ","山内健司・濱家隆一","川島明・田村裕"],a:"粗品・せいや"},
+{q:"お笑いコンビ『かまいたち』のメンバーは？",choices:["山内健司・濱家隆一","粗品・せいや","大悟・ノブ","川島明・田村裕"],a:"山内健司・濱家隆一"},
+
+{q:"『麒麟』のツッコミとして知られる芸人は？",choices:["川島明","ノブ","濱家隆一","設楽統"],a:"川島明"},
+{q:"『出川哲朗』で有名なリアクション芸は？",choices:["リアクション芸","歌舞伎","落語だけ","手品だけ"],a:"リアクション芸"},
+{q:"明石家さんまの代表的な職業は？",choices:["お笑いタレント","プロ野球選手","小説家だけ","政治家"],a:"お笑いタレント"},
+{q:"タモリが長年司会を務めた昼番組は？",choices:["笑っていいとも！","Mステ","紅白歌合戦","徹子の部屋"],a:"笑っていいとも！"},
+{q:"ビートたけしの芸名として有名なのは？",choices:["北野武","黒澤明","三谷幸喜","宮崎駿"],a:"北野武"},
+{q:"黒柳徹子の長寿トーク番組は？",choices:["徹子の部屋","笑っていいとも！","情熱大陸","アメトーーク！"],a:"徹子の部屋"},
+{q:"『アメトーーク！』で知られるコンビは？",choices:["雨上がり決死隊","ダウンタウン","千鳥","オードリー"],a:"雨上がり決死隊"},
+{q:"『IPPONグランプリ』は主に何の力を競う番組？",choices:["大喜利","歌唱力","料理","運動能力"],a:"大喜利"},
+{q:"『M-1グランプリ』で競うジャンルは？",choices:["漫才","落語","歌","ダンス"],a:"漫才"},
+{q:"『キングオブコント』で競うジャンルは？",choices:["コント","漫才","歌唱","ものまね"],a:"コント"},
+
+{q:"『紅白歌合戦』は主に何の番組？",choices:["音楽番組","料理番組","旅番組","スポーツ番組"],a:"音楽番組"},
+{q:"『ミュージックステーション』の略称は？",choices:["Mステ","紅白","CDTV","FNS"],a:"Mステ"},
+{q:"『CDTV』は何系の番組？",choices:["音楽番組","ニュース","ドラマ","スポーツ"],a:"音楽番組"},
+{q:"『情熱大陸』は主にどんな番組？",choices:["ドキュメンタリー","クイズ","アニメ","料理"],a:"ドキュメンタリー"},
+{q:"『しゃべくり007』は主に何系の番組？",choices:["トークバラエティ","ニュース","スポーツ","時代劇"],a:"トークバラエティ"},
+{q:"『水曜日のダウンタウン』は何系の番組？",choices:["バラエティ","ニュース","音楽だけ","旅だけ"],a:"バラエティ"},
+{q:"『ザ！鉄腕！DASH!!』で有名なグループは？",choices:["TOKIO","嵐","SMAP","V6"],a:"TOKIO"},
+{q:"『VS嵐』で中心だったグループは？",choices:["嵐","SMAP","TOKIO","KinKi Kids"],a:"嵐"},
+{q:"『ぐるぐるナインティナイン』で有名な企画は？",choices:["ゴチになります！","未成年の主張","料理の鉄人","格付けチェック"],a:"ゴチになります！"},
+{q:"『芸能人格付けチェック』で有名な司会者は？",choices:["浜田雅功","内村光良","明石家さんま","タモリ"],a:"浜田雅功"},
+
+{q:"『ものまね』で有名なタレントが行うのは？",choices:["人物の真似","料理だけ","スポーツだけ","読書"],a:"人物の真似"},
+{q:"『R-1グランプリ』で競うのは？",choices:["ピン芸","漫才コンビ","バンド","アイドルグループ"],a:"ピン芸"},
+{q:"『THE W』は主に誰を対象としたお笑い賞レース？",choices:["女性芸人","男性俳優","歌手","声優だけ"],a:"女性芸人"},
+{q:"『ものまね王座決定戦』は何を競う？",choices:["ものまね","料理","将棋","レース"],a:"ものまね"},
+{q:"『逃走中』で参加者が逃げる相手は？",choices:["ハンター","審査員","監督","記者"],a:"ハンター"},
+{q:"『SASUKE』で挑戦するものは？",choices:["巨大アスレチック","歌唱審査","漫才","料理"],a:"巨大アスレチック"},
+{q:"『オールスター感謝祭』で有名な形式は？",choices:["クイズ","ドラマ","映画","ニュース"],a:"クイズ"},
+{q:"『ドッキリGP』の中心企画は？",choices:["ドッキリ","歌番組","時代劇","スポーツ中継"],a:"ドッキリ"},
+{q:"『有吉の壁』で芸人が挑戦するのは？",choices:["笑いのネタ","料理大会","野球","将棋"],a:"笑いのネタ"},
+{q:"『ロンドンハーツ』は何系の番組？",choices:["バラエティ","報道","音楽","アニメ"],a:"バラエティ"},
+
+{q:"俳優が映画やドラマで演じるものは？",choices:["役","得点","楽譜","賞金"],a:"役"},
+{q:"歌手がライブで歌う場所は？",choices:["ステージ","病院","学校の教室だけ","倉庫"],a:"ステージ"},
+{q:"芸能人が出演する宣伝映像は？",choices:["CM","RPG","SNSだけ","GPS"],a:"CM"},
+{q:"映画で主役を演じる人を何という？",choices:["主演","観客","編集者","照明だけ"],a:"主演"},
+{q:"ドラマで主人公を助ける重要人物は？",choices:["助演","監督だけ","観客","記者"],a:"助演"},
+{q:"バラエティ番組で進行する人は？",choices:["司会者","観客","作曲家","照明"],a:"司会者"},
+{q:"音楽番組で歌を披露する人は？",choices:["アーティスト","審判","投手","編集者"],a:"アーティスト"},
+{q:"芸能人の所属先として多いものは？",choices:["芸能事務所","銀行","病院","市役所"],a:"芸能事務所"},
+{q:"ドラマや映画の撮影場所を何という？",choices:["ロケ地","駐車場だけ","図書館だけ","試験会場"],a:"ロケ地"},
+{q:"芸能人のファンが応援する活動は？",choices:["推し活","農作業","通勤","読書だけ"],a:"推し活"},
+
+{q:"日本の映画賞として有名なのは？",choices:["日本アカデミー賞","M-1","紅白","甲子園"],a:"日本アカデミー賞"},
+{q:"音楽の大型賞として有名なのは？",choices:["日本レコード大賞","日本アカデミー賞","M-1","箱根駅伝"],a:"日本レコード大賞"},
+{q:"漫才の賞レースとして有名なのは？",choices:["M-1グランプリ","紅白歌合戦","日本レコード大賞","日本アカデミー賞"],a:"M-1グランプリ"},
+{q:"コントの賞レースとして有名なのは？",choices:["キングオブコント","M-1","紅白","CDTV"],a:"キングオブコント"},
+{q:"ピン芸人の賞レースとして有名なのは？",choices:["R-1グランプリ","M-1","紅白","日本アカデミー賞"],a:"R-1グランプリ"},
+{q:"映画の監督が主に担当するのは？",choices:["演出全体","観客整理","チケット販売だけ","衣装購入だけ"],a:"演出全体"},
+{q:"ドラマで脚本を書く人は？",choices:["脚本家","歌手","審判","観客"],a:"脚本家"},
+{q:"歌のメロディを作る人は？",choices:["作曲家","俳優","司会者","監督"],a:"作曲家"},
+{q:"歌詞を書く人は？",choices:["作詞家","俳優","芸人","カメラマン"],a:"作詞家"},
+{q:"番組を作る現場の責任者に近いのは？",choices:["プロデューサー","観客","ファン","通行人"],a:"プロデューサー"},
+
+{q:"声でアニメキャラクターを演じる職業は？",choices:["声優","歌手だけ","監督だけ","記者"],a:"声優"},
+{q:"『鬼滅の刃』竈門炭治郎役で知られる声優は？",choices:["花江夏樹","山寺宏一","神谷浩史","梶裕貴"],a:"花江夏樹"},
+{q:"『進撃の巨人』エレン役で知られる声優は？",choices:["梶裕貴","花江夏樹","山寺宏一","宮野真守"],a:"梶裕貴"},
+{q:"『ルパン三世』の銭形警部役などで知られる声優は？",choices:["山寺宏一","花江夏樹","梶裕貴","神谷浩史"],a:"山寺宏一"},
+{q:"『DEATH NOTE』夜神月役などで知られる声優は？",choices:["宮野真守","山寺宏一","梶裕貴","花江夏樹"],a:"宮野真守"},
+{q:"『夏目友人帳』夏目貴志役で知られる声優は？",choices:["神谷浩史","宮野真守","山寺宏一","花江夏樹"],a:"神谷浩史"},
+{q:"声優が歌手活動も行うことを何という？",choices:["声優アーティスト","監督業","演出助手","撮影技師"],a:"声優アーティスト"},
+{q:"アニメの主題歌を歌う人は？",choices:["アニソン歌手","審判","記者","漫画家だけ"],a:"アニソン歌手"},
+{q:"キャラクターの声を録音する作業は？",choices:["アフレコ","始球式","編集会議だけ","ロケハン"],a:"アフレコ"},
+{q:"海外映画の日本語音声を担当する仕事は？",choices:["吹き替え","字幕作成だけ","照明","配達"],a:"吹き替え"},
+
+{q:"『タレント』の意味に近いものは？",choices:["テレビなどで活動する芸能人","会社員だけ","医師だけ","弁護士だけ"],a:"テレビなどで活動する芸能人"},
+{q:"『俳優』が主に行う仕事は？",choices:["演技","作曲だけ","審判","料理だけ"],a:"演技"},
+{q:"『芸人』が主に行う仕事は？",choices:["笑いを届ける","手術","裁判","建築"],a:"笑いを届ける"},
+{q:"『アイドル』が行う活動に多いものは？",choices:["歌やダンス","農業だけ","裁判","研究"],a:"歌やダンス"},
+{q:"『モデル』が主に関わる分野は？",choices:["ファッション","法律","医療","土木"],a:"ファッション"},
+{q:"芸能人が出演情報を発信しやすい場所は？",choices:["SNS","銀行","病院","役所"],a:"SNS"},
+{q:"映画公開前に行われる宣伝イベントは？",choices:["舞台挨拶","入学式","始業式","避難訓練"],a:"舞台挨拶"},
+{q:"歌手が観客の前で歌うイベントは？",choices:["ライブ","裁判","会議","健康診断"],a:"ライブ"},
+{q:"ファンが使う『推し』とは？",choices:["応援している人","嫌いな人","監督だけ","番組名"],a:"応援している人"},
+{q:"芸能ニュースでよく扱われる内容は？",choices:["出演・受賞・結婚など","天気だけ","交通情報だけ","株価だけ"],a:"出演・受賞・結婚など"}
+];
+
+const TOTAL = 50;
+
+let selectedQuestions = [];
+let current = 0;
+let score = 0;
+
+const questionEl = document.getElementById("question");
+const choicesEl = document.getElementById("choices");
+const resultEl = document.getElementById("result");
+const countEl = document.getElementById("count");
+const scoreEl = document.getElementById("score");
+const progressBar = document.getElementById("progressBar");
+const quizBox = document.getElementById("quizBox");
+
+function shuffle(array){
+  const arr = [...array];
+  for(let i=arr.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [arr[i],arr[j]] = [arr[j],arr[i]];
+  }
+  return arr;
+}
+
+function generateQuestions(){
+  selectedQuestions = shuffle(quizData).slice(0,TOTAL);
+}
+
+function showQuestion(){
+  const q = selectedQuestions[current];
+
+  resultEl.innerHTML = "";
+  questionEl.innerHTML = q.q;
+  countEl.innerHTML = (current+1) + " / " + TOTAL;
+  scoreEl.innerHTML = "正解数 " + score;
+  progressBar.style.width = ((current)/TOTAL)*100 + "%";
+
+  choicesEl.innerHTML = "";
+
+  shuffle(q.choices).forEach(choice=>{
+    const btn = document.createElement("button");
+    btn.className = "choice-btn";
+    btn.innerHTML = choice;
+    btn.onclick = () => checkAnswer(btn,choice,q.a);
+    choicesEl.appendChild(btn);
+  });
+}
+
+function checkAnswer(btn,selected,correct){
+  const buttons = document.querySelectorAll(".choice-btn");
+
+  buttons.forEach(b=>{
+    b.disabled = true;
+    if(b.innerHTML === correct){
+      b.classList.add("correct");
+    }
+  });
+
+  if(selected === correct){
+    score++;
+    btn.classList.add("correct");
+    resultEl.innerHTML = "✅ 正解！";
+    resultEl.style.color = "#22c55e";
+  }else{
+    btn.classList.add("wrong");
+    resultEl.innerHTML = "❌ 不正解！ 正解は「" + correct + "」";
+    resultEl.style.color = "#ef4444";
+  }
+
+  scoreEl.innerHTML = "正解数 " + score;
+  progressBar.style.width = ((current+1)/TOTAL)*100 + "%";
+
+  setTimeout(()=>{
+    current++;
+    if(current >= TOTAL){
+      showFinal();
+    }else{
+      showQuestion();
+    }
+  },900);
+}
+
+function showFinal(){
+  const percent = Math.round((score/TOTAL)*100);
+
+  quizBox.innerHTML = `
+    <div class="final">
+      <h2>🎉 クイズ終了！</h2>
+      <p>${score} / ${TOTAL} 問正解！</p>
+      <p>正答率 ${percent}%</p>
+      <button class="restart-btn" onclick="location.reload()">もう一度遊ぶ</button>
+    </div>
+  `;
+}
+
+generateQuestions();
+showQuestion();
+</script>
+
+</body>
+</html>
